@@ -32,6 +32,7 @@
   .tab-nav::-webkit-scrollbar { display: none; }
   .tab-btn { flex-shrink: 0; padding: 11px 15px; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.55); letter-spacing: 0.5px; text-transform: uppercase; background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.15s; -webkit-appearance: none; touch-action: manipulation; }
   .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  a.tab-btn { text-decoration: none; display: inline-block; }
 
   /* MAIN */
   .main { padding: 16px 12px 48px; max-width: 640px; margin: 0 auto; }
@@ -169,7 +170,7 @@
   </div>
   <nav class="tab-nav">
     <button class="tab-btn active" onclick="showTab('residential', this)">🏠 Residential</button>
-    <button class="tab-btn" onclick="showTab('bundling', this)">🔒 Bundling</button>
+    <a class="tab-btn" href="https://tbirdstaco.github.io/Bundle-Pricing-/" target="_blank" rel="noopener">Bundling &#8599;</a>
     <button class="tab-btn" onclick="showTab('commercial', this)">🏢 Commercial</button>
     <button class="tab-btn" onclick="showTab('termite', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:4px;"><path d="M12 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-1 5c-1.66 0-3 1.34-3 3v1H6.5C5.67 11 5 11.67 5 12.5S5.67 14 6.5 14H8v1c0 .55.45 1 1 1h.27l-2.18 4.37A1 1 0 0 0 8 22h1.2l2.8-5.6 2.8 5.6H16a1 1 0 0 0 .91-1.42L14.73 16H15c.55 0 1-.45 1-1v-1h1.5c.83 0 1.5-.67 1.5-1.5S18.33 11 17.5 11H16v-1c0-1.66-1.34-3-3-3h-2z"/></svg>Termite</button>
     <button class="tab-btn" onclick="showTab('moisture', this)">💧 Moisture</button>
@@ -319,75 +320,6 @@
 
 
   </div><!-- /res-content -->
-
-</div>
-
-
-<!-- ══════════════════════════════════
-     BUNDLING
-══════════════════════════════════ -->
-<div class="tab-panel" id="tab-bundling">
-
-  <div class="card">
-    <div class="card-head"><div class="card-icon">🔒</div><div><div class="card-head-label">Bundling</div><div class="card-head-sub">Residential plan tier — manager access only</div></div></div>
-    <div class="card-body">
-      <!-- Tier PIN screen -->
-      <div id="res-tier-pin-screen">
-        <button onclick="resTierShowPad()" style="display:flex;align-items:center;gap:6px;background:var(--light);border:1px solid #C8D8EC;border-radius:8px;padding:8px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;cursor:pointer;-webkit-appearance:none;">
-          🔒 Locked
-        </button>
-        <!-- Compact PIN pad — hidden until button tapped -->
-        <div id="res-tier-pin-pad" style="display:none;margin-top:10px;background:#f8fafd;border:1px solid #C8D8EC;border-radius:10px;padding:12px;max-width:220px;">
-          <div id="res-tier-pin-display" style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:8px;text-align:center;margin-bottom:10px;">——————</div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-            <button onclick="resTierPinKey('1')" class="pin-btn" style="padding:10px;font-size:16px;">1</button>
-            <button onclick="resTierPinKey('2')" class="pin-btn" style="padding:10px;font-size:16px;">2</button>
-            <button onclick="resTierPinKey('3')" class="pin-btn" style="padding:10px;font-size:16px;">3</button>
-            <button onclick="resTierPinKey('4')" class="pin-btn" style="padding:10px;font-size:16px;">4</button>
-            <button onclick="resTierPinKey('5')" class="pin-btn" style="padding:10px;font-size:16px;">5</button>
-            <button onclick="resTierPinKey('6')" class="pin-btn" style="padding:10px;font-size:16px;">6</button>
-            <button onclick="resTierPinKey('7')" class="pin-btn" style="padding:10px;font-size:16px;">7</button>
-            <button onclick="resTierPinKey('8')" class="pin-btn" style="padding:10px;font-size:16px;">8</button>
-            <button onclick="resTierPinKey('9')" class="pin-btn" style="padding:10px;font-size:16px;">9</button>
-            <button onclick="resTierPinClear()" class="pin-btn" style="padding:10px;font-size:11px;background:var(--light);color:var(--muted);">CLR</button>
-            <button onclick="resTierPinKey('0')" class="pin-btn" style="padding:10px;font-size:16px;">0</button>
-            <button onclick="resTierPinDelete()" class="pin-btn" style="padding:10px;font-size:16px;background:var(--light);color:var(--muted);">⌫</button>
-          </div>
-          <div id="res-tier-pin-error" style="color:var(--danger);font-size:12px;font-weight:600;margin-top:8px;min-height:16px;text-align:center;"></div>
-        </div>
-      </div>
-      <!-- Tier pills — hidden until PIN entered -->
-      <div id="res-tier-content" style="display:none;">
-        <div class="pill-row" id="res-tier-pills">
-          <button class="pill active" data-val="essential" onclick="resSelectTier(this)">Essential</button>
-          <button class="pill" data-val="advanced" onclick="resSelectTier(this)">Advanced</button>
-          <button class="pill" data-val="complete" onclick="resSelectTier(this)">Complete</button>
-        </div>
-        <div class="field-hint" style="margin-top:10px;">Sets the tier used for Residential pricing on the Residential tab.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-box">
-    <div class="result-head">
-      <div class="result-head-label">Quote Summary</div>
-      <div class="result-head-badge" id="bund-badge" style="display:none;">Essential</div>
-    </div>
-    <div class="result-grid cols-2">
-      <div class="result-cell">
-        <div class="result-cell-label">Initial Fee</div>
-        <div class="result-cell-type">One-Time</div>
-        <div class="result-val lg"><span class="dollar">$</span><span id="bund-initial">199</span></div>
-        <div class="result-val-sub">Due at first service</div>
-      </div>
-      <div class="result-cell secondary">
-        <div class="result-cell-label">Recurring</div>
-        <div class="result-cell-type">Monthly</div>
-        <div class="result-val lg"><span class="dollar">$</span><span id="bund-monthly">52</span></div>
-        <div class="result-val-sub">Per month, auto-billed</div>
-      </div>
-    </div>
-  </div>
 
 </div>
 
